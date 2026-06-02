@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Base typography & background
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-800 font-sans;
+    font-feature-settings: 'ss01', 'ss02', 'cv11';
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(201, 169, 106, 0.06), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(138, 163, 123, 0.05), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    @apply bg-ink-900 text-cream-100;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(201, 169, 106, 0.08), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(138, 163, 123, 0.06), transparent 45%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Custom scrollbar - subtle and refined */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+  .dark ::-webkit-scrollbar-thumb { @apply bg-ink-700; }
+  .dark ::-webkit-scrollbar-thumb:hover { @apply bg-ink-600; }
+}
+
+/* ------------------------------------------------------------------
+   Reusable component styles
+   ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
+           font-medium text-sm transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-cream-50
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-cream-50 hover:bg-ink-800 focus:ring-ink-700
+           shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-cream-100 text-ink-800 hover:bg-cream-200 border border-ink-100
+           focus:ring-ink-300;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-50 focus:ring-ink-200;
+  }
+  .btn-danger {
+    @apply btn bg-rust-500 text-cream-50 hover:bg-rust-600 focus:ring-rust-400;
+  }
+  .btn-accent {
+    @apply btn bg-brass-500 text-ink-900 hover:bg-brass-600 hover:text-cream-50
+           focus:ring-brass-400;
+  }
+
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-lg bg-cream-50 border border-ink-200
+           text-ink-800 placeholder-ink-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brass-400/40 focus:border-brass-500
+           transition-colors duration-150;
+  }
+  .input-error { @apply border-rust-500 focus:ring-rust-400/40 focus:border-rust-500; }
+
+  .label {
+    @apply block text-xs font-medium text-ink-600 uppercase tracking-wider mb-1.5;
+  }
+
+  .card {
+    @apply bg-cream-50 border border-ink-100 rounded-xl2 shadow-soft;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .badge-confirmed { @apply badge bg-sage-500/15 text-sage-600; }
+  .badge-pending   { @apply badge bg-brass-500/15 text-brass-700; }
+  .badge-cancelled { @apply badge bg-rust-500/15 text-rust-600; }
+}
+
+/* ------------------------------------------------------------------
+   FullCalendar custom theme overrides — match our refined palette
+   ------------------------------------------------------------------ */
+.fc {
+  --fc-border-color: #e7e7e5;
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: #faf8f1;
+  --fc-list-event-hover-bg-color: #f3efe2;
+  --fc-today-bg-color: rgba(201, 169, 106, 0.08);
+  --fc-now-indicator-color: #b35c3d;
+  --fc-event-bg-color: #2a2a26;
+  --fc-event-border-color: #2a2a26;
+  --fc-event-text-color: #faf8f1;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.fc .fc-toolbar-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: #1a1a17;
+}
+
+.fc .fc-button {
+  background: #faf8f1 !important;
+  border: 1px solid #e7e7e5 !important;
+  color: #2a2a26 !important;
+  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.5rem 0.875rem !important;
+  border-radius: 0.5rem !important;
+  text-transform: capitalize !important;
+  box-shadow: none !important;
+  transition: all 0.15s ease !important;
+}
+.fc .fc-button:hover { background: #f3efe2 !important; }
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background: #2a2a26 !important;
+  color: #faf8f1 !important;
+  border-color: #2a2a26 !important;
+}
+
+.fc .fc-col-header-cell-cushion {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5a5a54;
+  padding: 0.625rem 0.5rem;
+}
+
+.fc .fc-daygrid-day-number {
+  font-size: 0.8125rem;
+  color: #3f3f3a;
+  padding: 0.5rem;
+}
+
+.fc-event {
+  border-radius: 0.375rem !important;
+  padding: 2px 6px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  border-left-width: 3px !important;
+}
+
+/* Status-coded events */
+.fc-event.evt-confirmed { background: #6b8961 !important; border-color: #536d4b !important; }
+.fc-event.evt-pending   { background: #b8924d !important; border-color: #9a7838 !important; }
+.fc-event.evt-cancelled { background: #c97a5a !important; border-color: #8e4530 !important; opacity: 0.7; }
+
+/* Dark mode FullCalendar */
+.dark .fc {
+  --fc-border-color: #2a2a26;
+  --fc-neutral-bg-color: #1a1a17;
+  --fc-list-event-hover-bg-color: #2a2a26;
+  --fc-today-bg-color: rgba(201, 169, 106, 0.1);
+}
+.dark .fc .fc-toolbar-title { color: #faf8f1; }
+.dark .fc .fc-button {
+  background: #2a2a26 !important;
+  border-color: #3f3f3a !important;
+  color: #e7e7e5 !important;
+}
+.dark .fc .fc-button:hover { background: #3f3f3a !important; }
+.dark .fc .fc-daygrid-day-number { color: #cfcfcb; }
+.dark .fc .fc-col-header-cell-cushion { color: #a8a8a2; }
+
+/* ------------------------------------------------------------------
+   Animations
+   ------------------------------------------------------------------ */
+@keyframes fadeIn   { from { opacity: 0; }                      to { opacity: 1; } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn  { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+.animate-fade-in  { animation: fadeIn  0.25s ease-out; }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out; }
+
+/* Subtle decorative grain overlay for that editorial feel */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
